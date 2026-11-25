@@ -10,6 +10,7 @@
       line-height: 1.6;
       margin: 40px auto;
       max-width: 800px;
+      padding: 0 16px;
       color: #333;
     }
     h1, h2 {
@@ -22,59 +23,119 @@
     p {
       margin: 10px 0;
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #d6dbe6;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f2f4f9;
+    }
+    code {
+      background: #f2f4f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
   <h1>Privacy Policy – CJ Enhancer</h1>
-  <p><strong>Last updated:</strong> October 2025</p>
+  <p><strong>Last updated:</strong> November 2026 (extension version 1.7.6)</p>
 
   <h2>1. Overview</h2>
   <p>
-    CJ Enhancer is a Chrome extension designed to improve and simplify internal workflows within the 
-    <strong>Criminal Justice</strong> web system. The extension operates exclusively inside the organization’s 
-    internal network (e.g., <code>10.21.x.x</code> domains) and does not interact with any public websites.
+    CJ Enhancer is a browser extension for Chrome, Edge and Firefox that adds shortcuts and tools to the internal
+    <strong>Criminal Justice</strong> web system. It runs only on the system's internal addresses
+    (<code>10.21.35.43</code> and <code>10.21.35.44</code>) and does not run on, or connect to, any public website.
   </p>
 
-  <h2>2. Data Collection</h2>
-  <p>
-    No personal data, browsing history, or credentials are collected, transmitted, or stored outside the user's local machine.
-    The extension only uses Chrome’s <code>storage</code> API to save user preferences and configuration data locally within the browser.
-  </p>
-
-  <h2>3. Data Usage</h2>
-  <p>
-    The locally stored data is used solely to:
-  </p>
+  <h2>2. Summary</h2>
   <ul>
-    <li>Remember user settings or shortcuts for better usability</li>
-    <li>Maintain state or preferences between sessions</li>
+    <li>The extension <strong>sends no data anywhere</strong>: no external servers, no analytics, no tracking, no advertising.</li>
+    <li>Everything it keeps is stored <strong>locally in the user's own browser</strong>, using the browser's extension storage.</li>
+    <li>Its only network requests go to the internal Criminal Justice system itself, with the user's own session,
+      exactly like the system's own buttons (for example, to download a case attachment the user asked for).</li>
+    <li>Nothing is sold, shared or transferred to third parties.</li>
   </ul>
-  <p>All processing happens within the browser — no external servers or APIs are used.</p>
 
-  <h2>4. Data Sharing</h2>
+  <h2>3. Data stored on the user's device</h2>
+  <p>The extension stores the following locally, in the browser only. It never leaves the device.</p>
+  <table>
+    <tr><th>Data</th><th>Why</th><th>How long</th></tr>
+    <tr>
+      <td>Settings: feature switches, preferences, the user's judicial degree</td>
+      <td>To remember how the user set up the extension</td>
+      <td>Until the user changes them or removes the extension</td>
+    </tr>
+    <tr>
+      <td>Notes the user writes in the extension</td>
+      <td>The notes feature</td>
+      <td>Until the user deletes them or removes the extension</td>
+    </tr>
+    <tr>
+      <td>Names and internal IDs of office members, saved by the user from the system's correspondence page</td>
+      <td>To list them when assigning cases</td>
+      <td>Until the user removes the extension</td>
+    </tr>
+    <tr>
+      <td>The list of forms the user's account may open (read from the system's own pages), the forms the user chose, and form numbers learned when a form is opened</td>
+      <td>The «اختصاراتي» custom shortcuts</td>
+      <td>Until the user removes the extension; collected only while that feature is switched on</td>
+    </tr>
+    <tr>
+      <td>Names of the parties of a case</td>
+      <td>To fill them into the administrative-save form the user opened from that case</td>
+      <td>Kept in memory where the browser allows; deleted when the form is saved, after at most 2 hours, and when the browser starts</td>
+    </tr>
+    <tr>
+      <td>Timer state, and small technical records (for example, features switched off because a page changed)</td>
+      <td>The focus timer, and to explain disabled features in the settings</td>
+      <td>Until the user removes the extension</td>
+    </tr>
+  </table>
+  <p>
+    Case attachments shown with «معاينة» (preview) are fetched from the internal system and kept in memory only while
+    the preview is open. Audio files the user picks for the optional audio player are kept in memory only and are gone
+    when the browser closes.
+  </p>
+
+  <h2>4. Permissions</h2>
+  <table>
+    <tr><th>Permission</th><th>Used for</th></tr>
+    <tr><td><code>storage</code></td><td>Saving the settings and data listed above, locally</td></tr>
+    <tr><td><code>alarms</code></td><td>The optional focus (Pomodoro) timer, so it keeps time after the popup closes</td></tr>
+    <tr><td><code>notifications</code></td><td>Telling the user when a timer session ends</td></tr>
+    <tr><td><code>offscreen</code> (Chrome / Edge)</td><td>Playing audio files the user picked, after the popup is closed</td></tr>
+    <tr><td>Host access to <code>10.21.35.43</code> and <code>10.21.35.44</code> (<code>/criminal_justice/</code> only)</td><td>Adding the extension's buttons and tools to the internal system's pages</td></tr>
+  </table>
+  <p>The extension does not use <code>activeTab</code>, <code>scripting</code>, <code>tabs</code>, cookies, history or any other permission.</p>
+
+  <h2>5. Data sharing</h2>
   <p>
     CJ Enhancer does not share, sell, or transmit any user or case data to third parties or external services.
-    All functionality is self-contained and used strictly within the internal network.
+    It does not use the data for advertising, profiling or any purpose other than the features described above.
   </p>
 
-  <h2>5. Permissions</h2>
+  <h2>6. Removing the data</h2>
   <p>
-    The permissions requested (<code>storage</code>, <code>activeTab</code>, <code>scripting</code>, and internal host access such as <code>http://10.21.*</code>) 
-    are necessary to:
+    Removing the extension from the browser deletes everything it stored. Notes can also be deleted individually from the
+    extension, and «إعادة تشغيل كل الميزات الافتراضية» in the settings resets the feature switches.
   </p>
-  <ul>
-    <li>Save preferences locally</li>
-    <li>Inject scripts into internal Criminal Justice pages for UI automation</li>
-    <li>Enable case data enhancement tools within authorized internal systems</li>
-  </ul>
 
-  <h2>6. Security</h2>
+  <h2>7. Security</h2>
   <p>
-    The extension runs only within the local secure network and does not connect to the public internet.
-    Users’ data remains within the internal system boundaries at all times.
+    All code runs inside the extension; it loads no remote code. It works only within the internal network and acts with
+    the permissions of the signed-in user, so it cannot see or do anything the user's account could not.
   </p>
 
-  <h2>7. Contact</h2>
+  <h2>8. Contact</h2>
   <p>
     For questions or concerns about privacy, please contact:<br>
     📧 <strong>Mohamed Atef</strong> – <a href="mailto:mohamedatef082@gmail.com">mohamedatef082@gmail.com</a>
